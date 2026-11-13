@@ -1,0 +1,2 @@
+﻿expected_count,available_manifest_count,status,reason
+188,0,unresolved,"Original filter output and category folders not present; do not invent membership"

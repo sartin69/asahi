@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+outputs/human_review/*.inspect.ndjson
+outputs/human_review/*_preview.png
+~$*.xlsx

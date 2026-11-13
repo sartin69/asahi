@@ -1,0 +1,3 @@
+# Conflict Category Validation
+
+The project folder contains no separate Russia–Ukraine, Gaza–Israel, World War II, or Other Wars folders. The only article directories found under the supplied parent are `articles` and `shamshad sir project`. Consequently, category totals, cross-category duplicates, missing category members, and ambiguous original assignments cannot be verified. Do not infer categories from article titles or reassign articles. The 970-url master retains canonical source records without replacing any missing original category metadata. Request the categorized folders or original category manifest to complete this check.

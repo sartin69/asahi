@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1260" viewBox="0 0 1600 1260" role="img" aria-labelledby="title desc">
+  <title id="title">Asahi Vox Populi research corpus process map</title>
+  <desc id="desc">The process from a 970 article archive through a broad keyword screen to 413 user approved articles, separate preliminary classification dimensions, and a searchable dashboard. Archive records and possible missed leads remain separate. Annotation and modeling await approval.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#7890a6"/></marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#138a8a"/></marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#17263b}
+      .eyebrow{font-size:14px;font-weight:700;letter-spacing:2px;fill:#138a8a}
+      .title{font-size:34px;font-weight:700;letter-spacing:-.6px;fill:#19324d}
+      .subtitle{font-size:16px;fill:#64748b}
+      .card{fill:#fff;stroke:#dfe7ed;stroke-width:1.5}
+      .card-head{font-size:18px;font-weight:700;fill:#19324d}
+      .step{font-size:12px;font-weight:700;letter-spacing:1px;fill:#138a8a}
+      .body{font-size:14px;fill:#42566a}
+      .small{font-size:12px;fill:#64748b}
+      .big{font-size:38px;font-weight:700;fill:#19324d}
+      .badge{font-size:12px;font-weight:700;fill:#216c70}
+      .line{fill:none;stroke:#7890a6;stroke-width:2.5;marker-end:url(#arrow)}
+      .branch{fill:none;stroke:#94a3b2;stroke-width:2;stroke-dasharray:7 6;marker-end:url(#arrow)}
+      .teal-line{fill:none;stroke:#138a8a;stroke-width:2.5;marker-end:url(#arrowTeal)}
+      .pill{fill:#eaf4f4}
+      .rule{stroke:#e6edf2;stroke-width:1}
+    </style>
+  </defs>
+  <rect width="1600" height="1260" fill="#f4f7fa"/>
+  <text x="64" y="58" class="eyebrow">ASAHI VOX POPULI · RESEARCH WORKFLOW</text>
+  <text x="64" y="105" class="title">From article archive to an auditable corpus</text>
+  <text x="64" y="136" class="subtitle">The approved analysis set, its separate classification dimensions, and the current project gate</text>
+
+  <!-- Main corpus flow -->
+  <rect x="64" y="174" width="430" height="222" rx="16" class="card"/>
+  <text x="90" y="207" class="step">01 · SOURCE</text>
+  <text x="90" y="244" class="card-head">Canonical article archive</text>
+  <text x="90" y="293" class="big">970</text>
+  <text x="197" y="290" class="body">unique Asahi URLs</text>
+  <line x1="90" y1="312" x2="468" y2="312" class="rule"/>
+  <text x="90" y="340" class="body">Titles, dates, article text and source provenance</text>
+  <text x="90" y="365" class="body">are retained in the canonical master.</text>
+
+  <path d="M500 285 H570" class="line"/>
+
+  <rect x="584" y="174" width="430" height="222" rx="16" class="card"/>
+  <text x="610" y="207" class="step">02 · SCREEN</text>
+  <text x="610" y="244" class="card-head">Broad keyword candidates</text>
+  <text x="610" y="293" class="big">413</text>
+  <text x="717" y="290" class="body">unique candidate articles</text>
+  <rect x="610" y="315" width="378" height="34" rx="8" class="pill"/>
+  <text x="624" y="337" class="badge">296 literal “war” matches · subset of 413</text>
+  <text x="610" y="373" class="small">A keyword match is a review cue, not a relevance label.</text>
+
+  <path d="M1020 285 H1090" class="line"/>
+
+  <rect x="1104" y="174" width="430" height="222" rx="16" class="card"/>
+  <text x="1130" y="207" class="step">03 · USER DECISION</text>
+  <text x="1130" y="244" class="card-head">Initial computational corpus</text>
+  <text x="1130" y="293" class="big">413</text>
+  <text x="1237" y="290" class="body">approved unique articles</text>
+  <line x1="1130" y1="312" x2="1508" y2="312" class="rule"/>
+  <text x="1130" y="340" class="body">All candidates included by user approval.</text>
+  <text x="1130" y="365" class="body">The 296 subset adds no duplicate records.</text>
+
+  <!-- Retained outside approved set -->
+  <path d="M796 402 V438 H286 V474" class="branch"/>
+  <rect x="64" y="484" width="430" height="244" rx="16" class="card"/>
+  <text x="90" y="517" class="step" style="fill:#64748b">RETAINED SOURCE POOL</text>
+  <text x="90" y="554" class="card-head">Archive beyond the approved set</text>
+  <text x="90" y="597" class="big" style="font-size:32px">557</text>
+  <text x="188" y="594" class="body">archive articles outside the 413</text>
+  <line x1="90" y1="612" x2="468" y2="612" class="rule"/>
+  <text x="90" y="642" class="body">129 expanded-keyword leads are flagged</text>
+  <text x="90" y="666" class="body">within this pool for possible later review.</text>
+  <text x="90" y="701" class="small">They are retained leads, not approved additions.</text>
+
+  <!-- Segmentation layers -->
+  <path d="M1319 402 V446 H1100 V474" class="teal-line"/>
+  <rect x="520" y="484" width="1014" height="390" rx="16" class="card"/>
+  <text x="550" y="519" class="step">04 · INDEPENDENT SEGMENTATION DIMENSIONS</text>
+  <text x="550" y="550" class="small">Provisional cues describe different things; none changes inclusion in the 413.</text>
+
+  <rect x="550" y="575" width="292" height="197" rx="12" fill="#f6fbfb" stroke="#cbe5e2"/>
+  <text x="570" y="607" class="card-head" style="font-size:16px">Subject domain</text>
+  <text x="570" y="638" class="body">War and armed conflict</text>
+  <text x="570" y="662" class="body">Humanitarian crises</text>
+  <text x="570" y="686" class="body">Natural disasters · Historical suffering</text>
+  <text x="570" y="710" class="body">Social tragedies · Other relevant</text>
+  <text x="570" y="746" class="small">Primary plus additional, overlapping cues</text>
+
+  <rect x="862" y="575" width="292" height="197" rx="12" fill="#f7f9fc" stroke="#d8e1ee"/>
+  <text x="882" y="607" class="card-head" style="font-size:16px">Thematic relevance</text>
+  <text x="882" y="644" class="body">Central</text>
+  <text x="882" y="670" class="body">Substantial</text>
+  <text x="882" y="696" class="body">Secondary</text>
+  <text x="882" y="722" class="body">Incidental</text>
+  <text x="882" y="752" class="small">Extent of suffering-related discussion</text>
+
+  <rect x="1174" y="575" width="330" height="197" rx="12" fill="#faf8fd" stroke="#e4dbee"/>
+  <text x="1194" y="607" class="card-head" style="font-size:16px">Narrative suitability</text>
+  <text x="1194" y="644" class="body">Strong · Partial</text>
+  <text x="1194" y="670" class="body">Limited · Unclear</text>
+  <text x="1194" y="710" class="small">Quality tiers for narrative analysis</text>
+  <text x="1194" y="735" class="small">Low suitability never removes an article.</text>
+
+  <rect x="550" y="793" width="954" height="52" rx="9" fill="#eef3f7"/>
+  <text x="570" y="816" class="body" style="font-weight:700">Separate metadata:</text>
+  <text x="720" y="816" class="body">conflict-category screening cues and source provenance stay traceable.</text>
+  <text x="570" y="836" class="small">All current domain, relevance and suitability values are keyword/rule-based; human labels have not been created.</text>
+
+  <!-- Dashboard -->
+  <path d="M1027 880 V919" class="teal-line"/>
+  <rect x="520" y="930" width="1014" height="154" rx="16" class="card"/>
+  <text x="550" y="965" class="step">05 · STAKEHOLDER DASHBOARD</text>
+  <text x="550" y="998" class="card-head">Summarize patterns and audit individual records</text>
+  <rect x="550" y="1018" width="220" height="38" rx="19" class="pill"/><text x="570" y="1042" class="badge">Subject distributions</text>
+  <rect x="783" y="1018" width="218" height="38" rx="19" fill="#edf2fa"/><text x="803" y="1042" class="badge" style="fill:#4a6485">Yearly relevance mix</text>
+  <rect x="1014" y="1018" width="202" height="38" rx="19" fill="#f1edf8"/><text x="1034" y="1042" class="badge" style="fill:#6a4f94">Narrative tiers</text>
+  <rect x="1229" y="1018" width="274" height="38" rx="19" fill="#f1f4f7"/><text x="1249" y="1042" class="badge" style="fill:#4c6176">Search · inspect · export</text>
+
+  <!-- Next gates -->
+  <path d="M1027 1088 V1110" class="branch"/>
+  <rect x="520" y="1120" width="1014" height="82" rx="14" fill="#fffaf1" stroke="#ecd8b6" stroke-width="1.5"/>
+  <text x="550" y="1152" class="step" style="fill:#b07828">NEXT GATES · PENDING USER APPROVAL</text>
+  <text x="550" y="1180" class="body">Annotation development and pilot → agreement/suitability assessment → model development only after later approval.</text>
+
+  <!-- Historical note -->
+  <text x="64" y="1238" class="small">Historical reference: the claimed 188-article humanities corpus and 59-article convenience subset remain distinct; exact manifests are unresolved.</text>
+</svg>

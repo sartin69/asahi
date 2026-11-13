@@ -1,0 +1,82 @@
+{
+  "source_file_counts": {
+    "html_172": 172,
+    "html_archive_970": 970
+  },
+  "source_records_including_docx": 1270,
+  "canonical_records": 970,
+  "records_with_canonical_url": 970,
+  "duplicate_groups": 281,
+  "duplicate_source_records_beyond_canonical": 300,
+  "records_with_quality_flags": 2,
+  "records_keyword_screened_for_human_review": 413,
+  "eligible_articles": 413,
+  "eligibility_note": "All 413 unique broad-screen candidates were approved by the user for initial corpus inclusion. This is a corpus decision, not a claim that every item is strongly war-relevant; thematic relevance and narrative suitability remain independent provisional cues.",
+  "article_length_words": {
+    "mean": 421.8,
+    "median": 419
+  },
+  "paragraph_sentence_counts": "Paragraph counts are recorded when extracted from HTML. Sentence counts are not finalized until parser/segmentation QA.",
+  "date_range_iso": [
+    "2020-12-26",
+    "2026-03-25"
+  ],
+  "role_feature_relationship_distributions": "Not available before human annotation; intentionally not fabricated.",
+  "paragraph_count_articletext": {
+    "mean": 17.3,
+    "median": 17.0,
+    "total": 16799
+  },
+  "article_body_word_count": {
+    "mean": 421.8,
+    "median": 419.0,
+    "total": 409121
+  },
+  "sentence_count": null,
+  "sentence_count_note": "Not reported; no sentence tokenizer was applied in this phase.",
+  "explicit_war_mention_candidates": 298,
+  "broad_reconstruction_keyword_candidates": 413,
+  "quality_note": "ArticleText container extraction; two records flagged (short/empty), one is a non-article index/landing page.",
+  "explicit_war_body_token_candidates": 296,
+  "approved_initial_computational_corpus": {
+    "unique_articles": 413,
+    "approval_date": "2026-11-03",
+    "approval_basis": "User approved all 413 unique records in the Review 413 sheet.",
+    "literal_war_matches_subset": 296,
+    "literal_matches_added_as_new_records": 0,
+    "archive_retained_separately": 970,
+    "article_paragraphs_total": 7171,
+    "article_paragraphs_mean": 17.4,
+    "article_words_total": 173378,
+    "article_words_mean": 419.8,
+    "subject_domain_primary_counts_preliminary": {
+      "War and armed conflict": 326,
+      "Social tragedies": 46,
+      "Humanitarian crises": 19,
+      "Natural disasters": 8,
+      "Other relevant subject": 4,
+      "Historical suffering": 10
+    },
+    "subject_domain_any_cue_counts_preliminary_overlap_allowed": {
+      "War and armed conflict": 389,
+      "Historical suffering": 206,
+      "Social tragedies": 224,
+      "Natural disasters": 42,
+      "Humanitarian crises": 96,
+      "Other relevant subject": 8
+    },
+    "thematic_relevance_counts_preliminary": {
+      "Central": 133,
+      "Secondary": 60,
+      "Substantial": 155,
+      "Incidental": 65
+    },
+    "narrative_suitability_counts_preliminary": {
+      "Strong": 197,
+      "Partial": 216
+    },
+    "sentences": null,
+    "annotation_or_modeling_started": false,
+    "classification_note": "Subject domains and existing relevance/suitability values are lexical heuristics, not human-validated labels. All articles are included regardless of these ratings."
+  }
+}

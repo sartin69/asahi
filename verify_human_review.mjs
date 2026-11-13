@@ -1,0 +1,11 @@
+import { FileBlob, SpreadsheetFile } from 'file:///C:/Users/sarth/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs';
+const path='C:/Users/sarth/Desktop/Asahi/outputs/human_review/approved_computational_corpus_human_review.xlsx';
+const workbook=await SpreadsheetFile.importXlsx(await FileBlob.load(path));
+const summary=await workbook.inspect({kind:'workbook,sheet,table',maxChars:6000,tableMaxRows:2,tableMaxCols:5,tableMaxCellChars:70});
+const decision=await workbook.inspect({kind:'region',sheetId:'Review 413',range:'P1:Q4',maxChars:1500});
+const approved=await workbook.inspect({kind:'region',sheetId:'Approved corpus',range:'A1:T3',maxChars:2500});
+const literal=await workbook.inspect({kind:'region',sheetId:'Literal war 296',range:'A1:T3',maxChars:1500});
+console.log(summary.ndjson);
+console.log(decision.ndjson);
+console.log(approved.ndjson);
+console.log(literal.ndjson);
