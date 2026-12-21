@@ -1,0 +1,73 @@
+task,model,label,support_yes,n,precision,recall,f1,majority_baseline_f1
+themes,logreg,theme_war_armed_conflict,2328,7171,0.699,0.753,0.725,0.0
+themes,logreg,theme_civilian_suffering_casualties,802,7171,0.452,0.512,0.48,0.0
+themes,logreg,theme_humanitarian_displacement_hunger_aid,393,7171,0.464,0.361,0.406,0.0
+themes,logreg,theme_natural_disaster_public_health,239,7171,0.697,0.259,0.378,0.0
+themes,logreg,theme_historical_memory_atrocity_trauma,1643,7171,0.54,0.63,0.582,0.0
+themes,logreg,theme_institutional_violence_responsibility,1529,7171,0.518,0.625,0.567,0.0
+themes,logreg,theme_ethical_responsibility_justice,1708,7171,0.524,0.669,0.588,0.0
+themes,logreg,theme_other_suffering,914,7171,0.319,0.357,0.337,0.0
+themes,linsvm,theme_war_armed_conflict,2328,7171,0.704,0.742,0.723,0.0
+themes,linsvm,theme_civilian_suffering_casualties,802,7171,0.467,0.474,0.47,0.0
+themes,linsvm,theme_humanitarian_displacement_hunger_aid,393,7171,0.522,0.331,0.405,0.0
+themes,linsvm,theme_natural_disaster_public_health,239,7171,0.753,0.243,0.367,0.0
+themes,linsvm,theme_historical_memory_atrocity_trauma,1643,7171,0.549,0.604,0.575,0.0
+themes,linsvm,theme_institutional_violence_responsibility,1529,7171,0.524,0.6,0.559,0.0
+themes,linsvm,theme_ethical_responsibility_justice,1708,7171,0.53,0.657,0.587,0.0
+themes,linsvm,theme_other_suffering,914,7171,0.315,0.317,0.316,0.0
+features,logreg,feature_personal_anecdote,680,7171,0.476,0.522,0.498,0.0
+features,logreg,feature_historical_allusion,2063,7171,0.585,0.724,0.647,0.0
+features,logreg,feature_metaphor,739,7171,0.314,0.31,0.312,0.0
+features,logreg,feature_irony,232,7171,0.153,0.073,0.099,0.0
+features,logreg,feature_quotation,1206,7171,0.519,0.585,0.55,0.0
+features,logreg,feature_moral_questioning,559,7171,0.451,0.537,0.49,0.0
+features,logreg,feature_historical_analogy,161,7171,0.173,0.081,0.11,0.0
+features,logreg,feature_emotional_appeal,1564,7171,0.497,0.637,0.558,0.0
+features,linsvm,feature_personal_anecdote,680,7171,0.496,0.49,0.493,0.0
+features,linsvm,feature_historical_allusion,2063,7171,0.591,0.713,0.646,0.0
+features,linsvm,feature_metaphor,739,7171,0.343,0.303,0.322,0.0
+features,linsvm,feature_irony,232,7171,0.145,0.043,0.066,0.0
+features,linsvm,feature_quotation,1206,7171,0.542,0.557,0.55,0.0
+features,linsvm,feature_moral_questioning,559,7171,0.475,0.506,0.49,0.0
+features,linsvm,feature_historical_analogy,161,7171,0.205,0.056,0.088,0.0
+features,linsvm,feature_emotional_appeal,1564,7171,0.496,0.616,0.55,0.0
+roles[text],logreg,Opening / Framing,566,7156,0.317,0.251,0.28,
+roles[text],logreg,Narrative Development / Evidence,2809,7156,0.66,0.664,0.662,
+roles[text],logreg,Lived Reality of Violence / Suffering,583,7156,0.374,0.384,0.379,
+roles[text],logreg,Reflection / Interpretation,1417,7156,0.494,0.514,0.504,
+roles[text],logreg,Message / Present Relevance,543,7156,0.401,0.401,0.401,
+roles[text],logreg,Other,1238,7156,0.969,0.99,0.98,
+roles[text+position],logreg,Opening / Framing,566,7156,0.961,0.74,0.836,
+roles[text+position],logreg,Narrative Development / Evidence,2809,7156,0.747,0.738,0.742,
+roles[text+position],logreg,Lived Reality of Violence / Suffering,583,7156,0.42,0.401,0.411,
+roles[text+position],logreg,Reflection / Interpretation,1417,7156,0.559,0.605,0.581,
+roles[text+position],logreg,Message / Present Relevance,543,7156,0.604,0.689,0.644,
+roles[text+position],logreg,Other,1238,7156,0.989,0.988,0.989,
+roles[text],linsvm,Opening / Framing,566,7156,0.317,0.191,0.238,
+roles[text],linsvm,Narrative Development / Evidence,2809,7156,0.648,0.715,0.68,
+roles[text],linsvm,Lived Reality of Violence / Suffering,583,7156,0.377,0.319,0.346,
+roles[text],linsvm,Reflection / Interpretation,1417,7156,0.499,0.484,0.491,
+roles[text],linsvm,Message / Present Relevance,543,7156,0.388,0.379,0.384,
+roles[text],linsvm,Other,1238,7156,0.931,0.99,0.96,
+roles[text+position],linsvm,Opening / Framing,566,7156,0.977,0.739,0.841,
+roles[text+position],linsvm,Narrative Development / Evidence,2809,7156,0.723,0.79,0.755,
+roles[text+position],linsvm,Lived Reality of Violence / Suffering,583,7156,0.41,0.288,0.338,
+roles[text+position],linsvm,Reflection / Interpretation,1417,7156,0.566,0.569,0.567,
+roles[text+position],linsvm,Message / Present Relevance,543,7156,0.622,0.676,0.648,
+roles[text+position],linsvm,Other,1238,7156,0.989,0.988,0.989,
+war_focus,logreg,Central,137,413,0.645,0.927,0.76,
+war_focus,logreg,Substantial,74,413,0.357,0.068,0.114,
+war_focus,logreg,Secondary,77,413,0.581,0.234,0.333,
+war_focus,logreg,Incidental,125,413,0.643,0.88,0.743,
+war_focus,linsvm,Central,137,413,0.637,0.934,0.757,
+war_focus,linsvm,Substantial,74,413,0.4,0.054,0.095,
+war_focus,linsvm,Secondary,77,413,0.615,0.208,0.311,
+war_focus,linsvm,Incidental,125,413,0.631,0.888,0.738,
+thematic_relevance,logreg,Central,222,413,0.611,0.955,0.745,
+thematic_relevance,logreg,Substantial,78,413,0.188,0.077,0.109,
+thematic_relevance,logreg,Secondary,47,413,0.5,0.043,0.078,
+thematic_relevance,logreg,Incidental,66,413,0.533,0.242,0.333,
+thematic_relevance,linsvm,Central,222,413,0.596,0.977,0.741,
+thematic_relevance,linsvm,Substantial,78,413,0.118,0.026,0.042,
+thematic_relevance,linsvm,Secondary,47,413,0.5,0.043,0.078,
+thematic_relevance,linsvm,Incidental,66,413,0.571,0.242,0.34,

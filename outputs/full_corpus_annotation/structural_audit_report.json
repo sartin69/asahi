@@ -1,0 +1,63 @@
+{
+  "approved_articles": 413,
+  "article_label_rows": 413,
+  "paragraph_rows": 7171,
+  "expected_paragraphs_from_source": 7171,
+  "relationship_edges": 6096,
+  "articles_remaining": 0,
+  "paragraphs_remaining": 0,
+  "distributions": {
+    "scope_fit": {
+      "In scope": 335,
+      "Out of scope": 52,
+      "Unclear": 26
+    },
+    "thematic_relevance": {
+      "Central": 222,
+      "Secondary": 47,
+      "Substantial": 78,
+      "Incidental": 66
+    },
+    "narrative_suitability": {
+      "Strong": 342,
+      "Partial": 66,
+      "Limited": 5
+    },
+    "war_focus": {
+      "Central": 137,
+      "Incidental": 125,
+      "Substantial": 74,
+      "Secondary": 77
+    },
+    "primary_domain": {
+      "War and armed conflict": 175,
+      "Social tragedies": 63,
+      "Humanitarian crises": 15,
+      "Other relevant subject": 84,
+      "Natural disasters": 21,
+      "Historical suffering": 55
+    },
+    "primary_role": {
+      "Opening / Framing": 566,
+      "Reflection / Interpretation": 1417,
+      "Narrative Development / Evidence": 2809,
+      "Lived Reality of Violence / Suffering": 583,
+      "Other": 1238,
+      "Message / Present Relevance": 543,
+      "Uncertain": 14,
+      "Mixed": 1
+    },
+    "relationship_type": {
+      "Thematic continuity": 3977,
+      "Cause and consequence": 667,
+      "Past-to-present connection": 403,
+      "Contrast": 514,
+      "Ethical generalisation": 310,
+      "Personal-to-collective transition": 72,
+      "Historical analogy": 153
+    }
+  },
+  "error_counts": {},
+  "error_examples": {},
+  "passed": true
+}

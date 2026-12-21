@@ -1,0 +1,41 @@
+﻿record_type,unit_id,field,assistant_label,assistant_confidence,user_decision,user_confidence
+article,15683750,scope_fit,In scope,High,Agree,High
+article,15683750,thematic_relevance,Central,High,Agree,High
+article,15683750,narrative_suitability,Strong,High,Agree,High
+paragraph,15683750-P001,primary_role,Opening / Framing,Medium,Agree,High
+paragraph,15683750-P002,primary_role,Lived Reality of Violence / Suffering,Medium,Agree,High
+paragraph,15683750-P003,primary_role,Lived Reality of Violence / Suffering,Medium,Agree,High
+paragraph,15683750-P004,primary_role,Lived Reality of Violence / Suffering,Medium,Agree,High
+paragraph,15683750-P005,primary_role,Lived Reality of Violence / Suffering,Medium,Agree,High
+paragraph,15683750-P006,primary_role,Lived Reality of Violence / Suffering,Medium,Agree,High
+paragraph,15683750-P007,primary_role,Reflection / Interpretation,Medium,Agree,High
+paragraph,15683750-P008,primary_role,Narrative Development / Evidence,Medium,Agree,High
+paragraph,15683750-P009,primary_role,Narrative Development / Evidence,Medium,Agree,High
+paragraph,15683750-P010,primary_role,Narrative Development / Evidence,Low,Agree,High
+paragraph,15683750-P011,primary_role,Lived Reality of Violence / Suffering,Low,Agree,High
+paragraph,15683750-P012,primary_role,Reflection / Interpretation,Medium,Agree,High
+paragraph,15683750-P013,primary_role,Reflection / Interpretation,Medium,Agree,High
+paragraph,15683750-P014,primary_role,Narrative Development / Evidence,Low,Agree,High
+paragraph,15683750-P015,primary_role,Reflection / Interpretation,Medium,Agree,High
+paragraph,15683750-P016,primary_role,Narrative Development / Evidence,Medium,Agree,High
+paragraph,15683750-P017,primary_role,Message / Present Relevance,Medium,Agree,High
+relationship,15683750-P001->15683750-P002,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P002->15683750-P003,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P003->15683750-P004,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P004->15683750-P005,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P005->15683750-P006,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P006->15683750-P007,relationship_type,Contrast,High,Agree,High
+relationship,15683750-P007->15683750-P008,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P008->15683750-P009,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P009->15683750-P010,relationship_type,Contrast,Medium,Agree,High
+relationship,15683750-P010->15683750-P011,relationship_type,Cause and consequence,High,Agree,High
+relationship,15683750-P011->15683750-P012,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P012->15683750-P013,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P013->15683750-P014,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P014->15683750-P015,relationship_type,Personal-to-collective transition,High,Agree,High
+relationship,15683750-P010->15683750-P015,relationship_type,Personal-to-collective transition,Medium,Agree,High
+relationship,15683750-P015->15683750-P016,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P006->15683750-P016,relationship_type,Contrast,Medium,Agree,High
+relationship,15683750-P007->15683750-P016,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P016->15683750-P017,relationship_type,Thematic continuity,Medium,Agree,High
+relationship,15683750-P001->15683750-P017,relationship_type,Thematic continuity,Medium,Agree,High

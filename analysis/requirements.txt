@@ -1,0 +1,5 @@
+spacy>=3.7
+scikit-learn>=1.3
+numpy
+umap-learn
+# then: python -m spacy download en_core_web_md

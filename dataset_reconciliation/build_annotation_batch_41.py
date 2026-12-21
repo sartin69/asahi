@@ -1,0 +1,42 @@
+"""Assistant-draft labels for article 14722580; source archive remains unchanged."""
+import json
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+APP={r["Article ID"]:r for r in map(json.loads,(ROOT/"dataset_reconciliation/approved_computational_corpus_413.jsonl").open(encoding="utf-8"))}
+SRC={r["canonical_url"].rstrip("/").split("/")[-1]:r for r in map(json.loads,(ROOT/"dataset_reconciliation/cleaned_master_dataset.jsonl").open(encoding="utf-8"))}
+aid="14722580";a=APP[aid];body=SRC[aid]["body"].split("\n\n")
+tk=["theme_war_armed_conflict","theme_civilian_suffering_casualties","theme_humanitarian_displacement_hunger_aid","theme_natural_disaster_public_health","theme_historical_memory_atrocity_trauma","theme_institutional_violence_responsibility","theme_ethical_responsibility_justice","theme_other_suffering"]
+tn=["War / armed conflict","Civilian suffering or casualties","Humanitarian crisis / displacement / hunger / aid","Natural disaster or public-health catastrophe","Historical memory / atrocity / trauma","Institutional violence / state or organizational responsibility","Ethical responsibility / justice / obligation","Other suffering (describe)"]
+fk=["feature_personal_anecdote","feature_historical_allusion","feature_metaphor","feature_irony","feature_quotation","feature_moral_questioning","feature_historical_analogy","feature_emotional_appeal"]
+fn=["Personal anecdote","Historical allusion","Metaphor","Irony","Quotation","Moral questioning","Historical analogy","Emotional appeal"]
+P=[
+ ("Opening / Framing",None,[],["Historical allusion"],"Introduces Bokassa through his position as a military dictator."),
+ ("Narrative Development / Evidence",None,[],["Historical allusion"],"Chronological details show how Bokassa escalated from president for life to self-proclaimed emperor."),
+ ("Narrative Development / Evidence",None,[],["Historical allusion","Irony","Emotional appeal"],"The costly gem-encrusted crown and national expense illustrate the excess and ridicule of the coronation."),
+ ("Narrative Development / Evidence",None,[],["Irony"],"The ignored invitations extend the account of the coronation's international reception."),
+ ("Reflection / Interpretation",None,[],["Metaphor","Moral questioning"],"A rhetorical question links the crown to loss of judgment."),
+ ("Narrative Development / Evidence",None,[],["Quotation","Metaphor"],"Elizabeth's humorous remark about the crown's weight introduces a contrasting attitude."),
+ ("Narrative Development / Evidence",None,[],["Quotation","Irony"],"Her practical joke about the crown's unwieldiness further develops her informal response to regalia."),
+ ("Reflection / Interpretation",None,[],["Personal anecdote"],"The narrator interprets Elizabeth's lack of excessive reverence positively."),
+ ("Narrative Development / Evidence",None,[],["Historical allusion"],"The crown's placement on the coffin connects the object to the funeral."),
+ ("Narrative Development / Evidence",None,[],["Historical allusion"],"The crown's origin and jeweled design provide material and historical detail."),
+ ("Reflection / Interpretation",None,[],["Personal anecdote","Contrast","Metaphor"],"The narrator's documentary experience shifts attention from symbolic authority to the personal burden of office."),
+ ("Lived Reality of Violence / Suffering",None,[],["Emotional appeal"],"Mourners' ordinary clothing and public farewell convey affection and collective grief."),
+ ("Reflection / Interpretation","Message / Present Relevance",["Ethical responsibility / justice / obligation"],["Metaphor","Emotional appeal"],"The queen's long service is framed as carrying the responsibility of office."),
+ ("Message / Present Relevance","Reflection / Interpretation",["Ethical responsibility / justice / obligation"],["Personal anecdote","Moral questioning"],"The upcoming Tokyo ceremony links the reflection to a present political event and leaves its public meaning open."),
+ ("Other",None,[],[],"Publication credit and date."),
+ ("Other",None,[],[],"Source separator."),
+ ("Other",None,[],[],"Generic column description, not article-specific narrative content."),
+]
+article={"record_type":"article","article_id":aid,"headline":a["Headline"],"publication_date":a["Publication date"],"canonical_url":a["Original Asahi URL"],"annotator":"Assistant draft — user review","codebook":"v0.2","scope_fit":"Out of scope","scope_rationale":"The article compares state ceremonies, monarchic authority, and public mourning. War and military rule are background references, and it does not substantively represent human pain, suffering, violence, loss, displacement, or humanitarian need. Retain it in the approved corpus with this scope label.","scope_confidence":"High","primary_domain":"Other relevant subject","secondary_domains":[],"thematic_relevance":"Incidental","relevance_rationale":"The screening cue is military, but war-related suffering is not developed. The article's main subject is the symbolism and public meaning of state funerals and crowns.","relevance_confidence":"High","narrative_suitability":"Strong","suitability_rationale":"Despite being out of the human-suffering scope, the article has a clear progression from Bokassa's coronation to Elizabeth II's funeral and then to the impending Tokyo state funeral, with comparison and reflection linking the stages.","suitability_evidence_ids":[f"{aid}-P001",f"{aid}-P002",f"{aid}-P005",f"{aid}-P006",f"{aid}-P009",f"{aid}-P011",f"{aid}-P014"],"suitability_confidence":"Medium","uncertainty":"The word 'hardships' in P11 concerns the symbolic burden of office, not clearly human suffering in the research sense. P12 depicts public mourning but not a tragedy-centered narrative.","adjudication":{"scope_fit":"","primary_domain":"","relevance":"","suitability":"","rationale":""},"draft_status":"Assistant draft — unreviewed","screening_conflict_cue":a["Conflict category (screening cue)"],"screening_keywords":a["Keywords responsible for selection"],"source_provenance":a["Source provenance"]}
+out=[article]
+for i,(role,secondary,themes,features,note) in enumerate(P,1):
+ sid=f"{aid}-P{i:03d}";text=body[i-1]
+ out.append({"record_type":"paragraph","article_id":aid,"headline":a["Headline"],"publication_date":a["Publication date"],"canonical_url":a["Original Asahi URL"],"paragraph_index":i,"segment_id":sid,"text":text,"annotator":"Assistant draft — user review","codebook":"v0.2","primary_role":role,"secondary_role":secondary,"confidence":"High" if i in (1,2,3,5,6,9,11,14) else "Medium","uncertainty":False,"uncertainty_note":"","evidence_sentence_ids":[sid+"-S01"],"evidence_text":text,"themes":themes,"theme_labels":{k:("Yes" if n in themes or (n=="Other suffering (describe)" and any(x.startswith(n+":") for x in themes)) else "No") for k,n in zip(tk,tn)},"no_target_theme":"Yes" if not themes else "No","rhetorical_features":features,"rhetorical_feature_labels":{k:("Yes" if n in features else "No") for k,n in zip(fk,fn)},"note":note,"draft_status":"Assistant draft — unreviewed"})
+edges=[(1,2,"Thematic continuity"),(2,3,"Cause and consequence"),(3,4,"Cause and consequence"),(4,5,"Thematic continuity"),(5,6,"Thematic continuity"),(6,7,"Thematic continuity"),(7,8,"Thematic continuity"),(6,9,"Thematic continuity"),(9,10,"Thematic continuity"),(10,11,"Thematic continuity"),(8,11,"Contrast"),(3,11,"Contrast"),(11,12,"Thematic continuity"),(12,13,"Thematic continuity"),(13,14,"Thematic continuity"),(9,14,"Historical analogy")]
+for s,t,typ in edges:
+ sid,tid=f"{aid}-P{s:03d}",f"{aid}-P{t:03d}";st,tt=body[s-1],body[t-1]
+ out.append({"record_type":"relationship","article_id":aid,"source_segment_id":sid,"target_segment_id":tid,"relationship_type":typ,"direction":f"{sid} → {tid}","source_evidence_text":st,"target_evidence_text":tt,"evidence_text":st+" || "+tt,"evidence_sentence_ids":[sid+"-S01",tid+"-S01"],"confidence":"Medium","uncertainty":False,"uncertainty_note":"Review the contrast between the two funeral/coronation examples and how directly the article connects the British funeral to the planned Tokyo ceremony.","edge_status":"Positive candidate edge — unreviewed; scan still needs review.","draft_status":"Assistant draft — unreviewed"})
+(ROOT/"outputs/full_corpus_annotation/annotation_batch_41.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False)+"\n" for x in out),encoding="utf-8")
+print(f"wrote {len(out)} records: 1 article, {len(P)} paragraphs, {len(edges)} positive candidate edges for {aid}")

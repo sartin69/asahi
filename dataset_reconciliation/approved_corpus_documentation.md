@@ -35,7 +35,7 @@ These labels are provisional metadata for exploration, not human-validated conte
 
 Thematic relevance (`Central`, `Substantial`, `Secondary`, `Incidental`) and narrative suitability (`Strong`, `Partial`, `Limited`, `Unclear`) remain separate from each other, from subject domain, and from corpus inclusion. Current values are inherited rule-based screening cues, not annotations. Every one of the 413 rows remains approved irrespective of those values.
 
-This preserves an exploratory comparison of narrative structure across war-related and non-war-related representations of suffering, and across thematic relevance levels. No relationship or model performance claims have been made. No annotation or model training has started.
+This preserves an exploratory comparison of narrative structure across war-related and non-war-related representations of suffering, and across thematic relevance levels. No relationship or model performance claims have been made. Annotation materials are prepared for a 30-article pilot; assistant-generated draft labels now cover the 30 article records and their 522 paragraphs, with 125 proposed relationship edges for review. No human/gold labels, adjudications, or model training have started.
 
 ## Current statistics
 
