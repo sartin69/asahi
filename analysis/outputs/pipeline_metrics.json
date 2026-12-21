@@ -1,0 +1,185 @@
+{
+  "records": 970,
+  "years": {
+    "2020": 2,
+    "2021": 68,
+    "2022": 156,
+    "2023": 231,
+    "2024": 247,
+    "2025": 225,
+    "2026": 41
+  },
+  "embedding": "spaCy en_core_web_md word vectors, IDF-weighted mean over content tokens (boilerplate removed), centred and L2-normalised (300-d)",
+  "kmeans_silhouette_by_k": {
+    "6": 0.1215,
+    "7": 0.1144,
+    "8": 0.1121,
+    "9": 0.1025,
+    "10": 0.1004,
+    "11": 0.0996,
+    "12": 0.1024,
+    "13": 0.1006,
+    "14": 0.0955
+  },
+  "chosen_k": 6,
+  "lda": {
+    "n_topics": 12,
+    "vocab_size": 4414,
+    "perplexity": 2419.3
+  },
+  "nmi_clusters_vs_lda": 0.216,
+  "annotated_articles_joined": 413,
+  "top_entities_by_article_frequency": [
+    [
+      "Japan",
+      "GPE",
+      434
+    ],
+    [
+      "Japanese",
+      "NORP",
+      379
+    ],
+    [
+      "The Asahi Shimbun",
+      "ORG",
+      373
+    ],
+    [
+      "U.S.",
+      "GPE",
+      195
+    ],
+    [
+      "Tokyo",
+      "GPE",
+      176
+    ],
+    [
+      "the United States",
+      "GPE",
+      124
+    ],
+    [
+      "World War II",
+      "EVENT",
+      115
+    ],
+    [
+      "China",
+      "GPE",
+      96
+    ],
+    [
+      "Ukraine",
+      "GPE",
+      88
+    ],
+    [
+      "Chinese",
+      "NORP",
+      85
+    ],
+    [
+      "Russian",
+      "NORP",
+      78
+    ],
+    [
+      "Russia",
+      "GPE",
+      76
+    ],
+    [
+      "Donald Trump",
+      "PERSON",
+      62
+    ],
+    [
+      "British",
+      "NORP",
+      57
+    ],
+    [
+      "American",
+      "NORP",
+      56
+    ],
+    [
+      "Diet",
+      "ORG",
+      54
+    ],
+    [
+      "Liberal Democratic Party",
+      "ORG",
+      46
+    ],
+    [
+      "Fumio Kishida",
+      "PERSON",
+      46
+    ],
+    [
+      "LDP",
+      "ORG",
+      45
+    ],
+    [
+      "Vladimir Putin",
+      "PERSON",
+      42
+    ],
+    [
+      "Britain",
+      "GPE",
+      42
+    ],
+    [
+      "Cabinet",
+      "ORG",
+      41
+    ],
+    [
+      "Gaza",
+      "GPE",
+      38
+    ],
+    [
+      "Shinzo Abe",
+      "PERSON",
+      38
+    ],
+    [
+      "Asahi Shimbun",
+      "ORG",
+      37
+    ],
+    [
+      "Europe",
+      "LOC",
+      36
+    ],
+    [
+      "Okinawa",
+      "GPE",
+      36
+    ],
+    [
+      "Israeli",
+      "NORP",
+      31
+    ],
+    [
+      "Hiroshima",
+      "GPE",
+      31
+    ],
+    [
+      "Trump",
+      "ORG",
+      30
+    ]
+  ],
+  "spacy": "3.8.21"
+}

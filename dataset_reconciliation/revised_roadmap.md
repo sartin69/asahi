@@ -12,12 +12,19 @@ The pre-implementation architecture recommendation is in `war_narrative_architec
 
 This design is distinct from the existing Spatiotemporal Semantic Drift GNN project. WarNarrative will not center GAT–GRU drift forecasting, custom directional drift loss, Wasserstein semantic divergence, community drift modeling, or PCA semantic trajectories. A pretrained transformer may be used as a task-specific classifier comparison, not as a repeat of the drift-embedding pipeline.
 
+## Current gate: annotation materials prepared
+
+The user approved proceeding with the recommended roadmap on 2026-11-14 and approved all 30 proposed pilot articles. The annotation-development package is prepared: `annotation_codebook_v0.2.md`, `pilot_article_selection.csv`, `annotation_pilot_plan.md`, and `../outputs/annotation_pilot/annotation_pilot_workbook.xlsx`. All 30 article rows and 522 source paragraphs now contain assistant-draft labels; 125 proposed relationship edges span all 30 articles. No human annotation/adjudication or model training has been completed.
+
 ## Next gates
 
-1. **Human approval of annotation development.** Do not start annotation, pilot annotation, or model training until the user approves that phase.
-2. **Refine annotation units and labels.** Define paragraph boundaries and evidence spans; keep themes, narrative stages, subject domains, suitability and relations as separate targets. Do not force every article into a fixed four-stage order or remove articles for limited narrative suitability.
-3. **Pilot and assess agreement.** After approval, select a diverse pilot across war and non-war suffering domains and narrative forms. Independently annotate and adjudicate, then report label counts, disagreement, confidence and uncertainty.
-4. **Check task support.** Determine whether each theme, stage, entity and relation has enough positive and negative examples. Unsupported relation types remain descriptive or qualitative.
-5. **Run the model comparison after approval.** Use article-grouped evaluation to compare TF–IDF linear baselines with a compact contextual classifier. Evaluate stage detection separately. Keep all paragraphs from an article in one fold.
-6. **Evaluate evidence and errors.** Compare evidence spans with human marks and test whether removing cited evidence changes predictions. Analyze ambiguous and overlapping stage labels and compare model predictions with adjudicated judgments.
-7. **Build the Streamlit audit interface after model evaluation.** Show predictions, supporting text, uncertainty, model/version information and human corrections as separate layers. No model training, annotation, NER, relation extraction, or Streamlit app has started.
+1. **User review of assistant drafts.** The user reviews and corrects the draft annotations across all 30 articles; draft decisions and qualitative confidence are not gold labels.
+2. **Human agreement study.** If measuring inter-annotator agreement, two annotators work independently from source text and a frozen codebook without seeing the assistant draft; keep their copies separate and locked until both finish.
+3. **Independent pilot coding.** Under the frozen version, both annotators independently code the five calibration articles and the other 25. Preserve raw submissions.
+4. **Agreement and adjudication.** Calculate per-label and per-task agreement before adjudication; report raw counts, prevalence, confidence, ambiguity, and unstable estimates. Preserve raw and adjudicated values.
+5. **Check task support.** Count positive/negative support for themes, narrative roles, features, evidence spans, entities, and relations. Do not train an extractor for unsupported relation classes. Empty relation cells are missing annotation, not negative examples.
+6. **After human review, implement baselines.** Compare article-grouped TF–IDF one-vs-rest logistic regression / linear SVM with a compact contextual classifier, only where label support permits. Evaluate narrative-stage detection independently and keep all paragraphs of an article within a single fold.
+7. **Evaluate evidence and errors.** Compare evidence spans with human marks and test faithfulness using deletion/occlusion. Analyze ambiguous/overlapping stage labels and compare predictions to adjudicated judgments.
+8. **Build the Streamlit audit interface after model evaluation.** Show predictions, supporting text, uncertainty, model/version information, and human corrections as separate layers.
+
+No human/gold labels, adjudicated labels, NER output, model training, or Streamlit app have been created in this phase. The workbook contains assistant-generated draft labels for five articles and 39 draft relationship edges, clearly marked for human review.

@@ -1,4 +1,6 @@
-# Narrative Annotation Codebook v0.1
+# Narrative Annotation Codebook v0.1 (superseded)
+
+> Historical draft retained for provenance. Use [`annotation_codebook_v0.2.md`](annotation_codebook_v0.2.md) for the approved annotation-development phase; v0.2 broadens the suffering role beyond war, separates article-level dimensions, and revises relation-overlap and agreement procedures.
 
 ## Purpose and unit
 

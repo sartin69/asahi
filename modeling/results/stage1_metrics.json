@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "source": "outputs/full_corpus_annotation/draft_annotations_current.jsonl",
+    "source_sha256": "fb275fda52f034773e89f22766c5840f375fe78b23ba1c3efff52e2eed63221c",
+    "articles": 413,
+    "paragraphs": 7171,
+    "role_paragraphs_used": 7156,
+    "role_excluded_mixed_uncertain": 15,
+    "cv": "5-fold grouped by article, seed 42",
+    "label_status": "Assistant drafts, skim-approved by user; not independent human gold",
+    "python": "3.13.18",
+    "sklearn": "1.10.0"
+  },
+  "summary": {
+    "themes/logreg": {
+      "macro_f1": 0.508,
+      "micro_f1": 0.573
+    },
+    "themes/linsvm": {
+      "macro_f1": 0.5,
+      "micro_f1": 0.569
+    },
+    "features/logreg": {
+      "macro_f1": 0.408,
+      "micro_f1": 0.532
+    },
+    "features/linsvm": {
+      "macro_f1": 0.401,
+      "micro_f1": 0.532
+    },
+    "roles/majority": {
+      "macro_f1": 0.094,
+      "accuracy": 0.393
+    },
+    "roles[text]/logreg": {
+      "macro_f1": 0.534,
+      "accuracy": 0.615,
+      "macro_f1_excluding_Other": 0.446
+    },
+    "roles[text+position]/logreg": {
+      "macro_f1": 0.7,
+      "accuracy": 0.724,
+      "macro_f1_excluding_Other": 0.644
+    },
+    "roles[text]/linsvm": {
+      "macro_f1": 0.516,
+      "accuracy": 0.618,
+      "macro_f1_excluding_Other": 0.428
+    },
+    "roles[text+position]/linsvm": {
+      "macro_f1": 0.69,
+      "accuracy": 0.727,
+      "macro_f1_excluding_Other": 0.631
+    },
+    "war_focus/majority": {
+      "macro_f1": 0.125,
+      "accuracy": 0.332
+    },
+    "war_focus/logreg": {
+      "macro_f1": 0.488,
+      "accuracy": 0.63,
+      "within_one_level": 0.898
+    },
+    "war_focus/linsvm": {
+      "macro_f1": 0.475,
+      "accuracy": 0.627,
+      "within_one_level": 0.889
+    },
+    "thematic_relevance/majority": {
+      "macro_f1": 0.175,
+      "accuracy": 0.538
+    },
+    "thematic_relevance/logreg": {
+      "macro_f1": 0.317,
+      "accuracy": 0.571,
+      "within_one_level": 0.772
+    },
+    "thematic_relevance/linsvm": {
+      "macro_f1": 0.3,
+      "accuracy": 0.574,
+      "within_one_level": 0.772
+    }
+  },
+  "role_confusion_logreg_text+position": {
+    "labels": [
+      "Opening / Framing",
+      "Narrative Development / Evidence",
+      "Lived Reality of Violence / Suffering",
+      "Reflection / Interpretation",
+      "Message / Present Relevance",
+      "Other"
+    ],
+    "matrix": [
+      [
+        419,
+        94,
+        6,
+        44,
+        3,
+        0
+      ],
+      [
+        11,
+        2072,
+        235,
+        410,
+        72,
+        9
+      ],
+      [
+        1,
+        237,
+        234,
+        83,
+        28,
+        0
+      ],
+      [
+        4,
+        342,
+        75,
+        857,
+        138,
+        1
+      ],
+      [
+        0,
+        24,
+        7,
+        135,
+        374,
+        3
+      ],
+      [
+        1,
+        5,
+        0,
+        5,
+        4,
+        1223
+      ]
+    ]
+  }
+}

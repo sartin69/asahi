@@ -1,5 +1,7 @@
 __pycache__/
 *.py[cod]
-outputs/human_review/*.inspect.ndjson
+*.inspect.ndjson
 outputs/human_review/*_preview.png
+outputs/annotation_pilot/*_preview.png
 ~$*.xlsx
+_sync_bundle.zip
