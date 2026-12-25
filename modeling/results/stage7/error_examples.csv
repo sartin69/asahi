@@ -1,0 +1,77 @@
+task,id,approved,predicted,text
+role,14108388-P006,Development,Lived reality,Nakagawa alerted the nation to the latest surge of serious cases of COVID-19 that are getting out of hand for front-line medical personnel.
+role,14108388-P007,Development,Lived reality,"In Tokyo, the number of patients waiting to be admitted to medical institutions has surpassed that of those who are already in hospitals or designated hotels."
+role,14191005-P009,Development,Lived reality,It was not until eight months after the accident that the ship was raised to shallow waters and the bodies of the victims began to be recovered.
+role,14329323-P007,Development,Lived reality,"But that wasn't the first setback for Green Gift. In autumn 2019, Typhoon No. 15 destroyed every greenhouse on the farm. And earlier, in the immediate aftermath of the Great East Japan Earthquake of 2011, the company suffered damage from rumors over radiation that caused consumers to refrain from buying vegetables."
+role,14340918-P005,Development,Lived reality,"After countless negotiations and legal battles, about 1,700 people are still in litigation, demanding compensation and official recognition as Minamata disease sufferers."
+role,14062298-P005,Development,Reflection,"But he also wrote many songs that captured the intricate emotions of lovers in messy relationships, causing my teenage pulse to race in front of television."
+role,14062298-P009,Development,Reflection,It was this background that eventually shaped Nakanishi's own brand of individualism and pacifism.
+role,14062298-P010,Development,Reflection,"""There is no peace in the absence of eros, and only in the absence of war can I enjoy being a bad, decadent boy,"" he asserted, not caring whenever his lyrics and private life aroused controversy."
+role,14062298-P011,Development,Reflection,"Characterizing the Japanese Constitution as ""a world-class work of art,"" Nakanishi explained that his creativity was motivated by his desire for ""sweet revenge against war."""
+role,14191005-P008,Development,Reflection,"Written in a sober style, the book reveals signs of his strong determination to leave records of the deadly maritime disaster for future generations."
+role,14062298-P002,Reflection,Development,"The show featured five of Nakanishi's big hits, including ""Tegami"" (The letter), ""Anata nara Dosuru"" (What would you do?) and ""Kyo de Owakare"" (We part today)."
+role,14108388-P012,Reflection,Development,"One explanation Morita gives is that because most health care services are privately managed, the government cannot issue orders, and rivalries among the health care providers are not conducive to collaboration, either."
+role,14329323-P012,Reflection,Development,"And with the pandemic now added to the equation, concerns about ""corona abandonment of farming"" are heard across the nation."
+role,14408602-P004,Reflection,Development,His book titled “Kagakusha wa Senso de Nani wo Shitaka” (What did scientists do for war?) conveys his unwavering belief that scientists must keep thinking about war.
+role,14419024-P003,Reflection,Development,The picture told the story of a superpower that started a war in Afghanistan but was ultimately forced to back out.
+role,14108388-P014,Reflection,Message,"And seeing to this, I believe, merits priority over discussing penalties for wayward businesses and individuals, especially if overworked front-line medical personnel are to receive the support they deserve."
+role,14329323-P014,Reflection,Message,When can we expect a revival of food service establishments around the nation and the return of farm produce consumption to the pre-pandemic level?
+role,14333072-P009,Reflection,Message,Human rights issues must never be used merely as a tool to obtain political advantage over China. But Japan should not overlook Beijing’s suppression of the Uighurs out of consideration to its economic ties with China.
+role,14340918-P012,Reflection,Message,"Efforts to save the oceans from plastic waste are also gaining momentum, and more people today are awakening to humanity’s responsibility for polluting the seas, rivers, air and ground."
+role,14364279-P013,Reflection,Message,"That goal, however, is still only half accomplished."
+role,14191005-P002,Development,Opening,"The words are: ""umi"" (sea), ""inochi"" (life), ""ai"" (love) ""yujo"" (friendship), ""kibo"" (hope), ""heiwa"" (peace), ""inori"" (prayer), ""yasuragi"" (peace of mind) and ""eien"" (eternity)."
+role,14420027-P010,Development,Opening,Think Afghanistan. Iraq. Syria.
+role,14422595-P005,Development,Opening,"These thoughts occurred to me while reading Yoshizawa's book titled ""Yoshizawa Hisako: 27-sai no Kuushuu Nikki"" (Hisako Yoshisawa: A 27-year-old's air raid diary)."
+role,14437497-P012,Development,Opening,Tomorrow will mark the 20th anniversary of the Sept. 11 terror attacks on U.S. soil.
+role,14444102-P004,Development,Opening,I heard people there have been holding an unusual event for more than 160 years to pass down the tragedy.
+role,14191005-P010,Reflection,Lived reality,"“I feel unbearably sad,” he wrote. When the cause of the accident was announced, it was “incredible.”"
+role,14328942-P009,Reflection,Lived reality,His life was a story of the sorrow of a young man who was used as a weapon in the space race between the United States and the Soviet Union.
+role,14329323-P008,Reflection,Lived reality,"""But in terms of business losses, the pandemic has done far greater damage than the typhoon and the quake,"" Suzuki said."
+role,14333072-P005,Reflection,Lived reality,"Last year, a German researcher published a report accusing China of forced sterilizations and abortions targeting Uighur women. The data on sterilization procedures seem to support the researcher’s claim that Beijing has been engaged in an inhumane campaign to curb Uighur birthrates in Xinjiang."
+role,14340918-P007,Reflection,Lived reality,"“It is painful to hate someone. It really is. But if you forgive, you won’t be in pain more.”"
+war_focus,14191005,Incidental,Substantial,20 years on from submarine-boat collision that claimed 9 lives
+war_focus,14328942,Incidental,Central,Gagarin led life of agony after the first manned flight into space
+war_focus,14422595,Substantial,Incidental,"Japan is in crisis, and this is no time to be complacent"
+war_focus,14546996,Central,Secondary,Ukrainian poet’s anger at tyranny rings out with painful urgency
+war_focus,14556473,Central,Incidental,An everyday morning routine is a luxury denied by war
+war_focus,14561385,Central,Secondary,"Is Putin feigning madness as a strategy, or has he really lost it?"
+war_focus,14576585,Central,Incidental,Mariupol a replay of the Nazi Siege of Leningrad
+war_focus,14585680,Substantial,Incidental,Quotable lines from ‘Belfast’ hit home on sorrow of conflicts
+war_focus,14600643,Central,Secondary,Easter 2022 will be remembered for Russia’s dark war in Ukraine
+war_focus,14636486,Secondary,Central,Photographer spent his life capturing faces of smiling kids
+war_focus,14642707,Central,Secondary,"Leaders deserve to be judged for trying, not just failed diplomacy"
+war_focus,14689925,Central,Secondary,Letters from soldier killed at Iwojima exude a love for family
+war_focus,14717280,Substantial,Incidental,"Okinawans have spoken again, but Tokyo will still ignore them"
+war_focus,14767521,Substantial,Incidental,Kurt Vonnegut’s ‘So it goes’ spirit is comforting in these trying days
+war_focus,14836317,Incidental,Central,Deadly quake adds to plight of victims of Syrian civil war
+war_focus,14932049,Central,Incidental,Dam collapse in Ukraine recalls horrors of river flood in China
+war_focus,14973653,Central,Incidental,Atomic bombings were no joke. The ‘Barbie’ image was hurtful
+war_focus,14981516,Central,Secondary,Wartime stories told as folktales keeps them alive over the years
+war_focus,15014023,Incidental,Substantial,"Human folly is at the heart of yet another tragedy, this time in Libya"
+war_focus,15039673,Central,Secondary,"Conflict between Israel, Hamas must come to an end right now"
+war_focus,15048266,Incidental,Substantial,9.5 mm film from a century ago shows nothing has changed
+war_focus,15075071,Secondary,Central,Tetsu Nakamura died 4 years ago in Afghanistan working for peace
+war_focus,15203019,Substantial,Incidental,Journalist Anna Politkovskaya fearlessly called out injustices
+war_focus,15280290,Central,Secondary,Remembering Robert Capa on 70th anniversary of his death
+war_focus,15341427,Central,Secondary,‘Quasi-allies’ as China ratchets up tensions in the South China Sea
+war_focus,15376361,Central,Secondary,Revisiting a village’s stormy history amid Sino-Japan war
+war_focus,15382117,Central,Secondary,"‘Fate’ did not kill A-bomb victims, Israel’s weapons supplier did that"
+war_focus,15398127,Incidental,Substantial,Japanese society turns its back on asylum seekers who need help
+war_focus,15402653,Central,Incidental,Here’s hoping for a future without any wartime evacuees
+war_focus,15465791,Central,Secondary,People of civil war-torn Sudan are in desperate need of help
+war_focus,15497615,Secondary,Central,Concerns for a chaotic America in the wake of Trump’s victory
+war_focus,15534066,Substantial,Incidental,"Doctor’s legacy endures in wells, farm irrigation in Afghanistan"
+war_focus,15561173,Central,Secondary,World Press Photo exhibition echoes the words of Robert Capa
+war_focus,15565779,Incidental,Substantial,"Though horrific, the Indian Ocean tsunami ended a 3-decade war"
+war_focus,15622007,Central,Secondary,Company flag 'reunites' war correspondent with descendants
+war_focus,15630082,Central,Incidental,It will take more than a cease-fire to remedy the crisis in Gaza
+war_focus,15671272,Substantial,Incidental,A peaceful life outweighs all Oscar glory for ‘No Other Land’
+war_focus,15695299,Central,Secondary,"Remembering Ira Hayes, a flag raiser in iconic Iwo Jima photo"
+war_focus,15774066,Substantial,Incidental,Tokyo Expo that never was still echoes Japan’s war history
+war_focus,15951396,Central,Secondary,"The diary of a young girl in Hiroshima, before the bomb"
+war_focus,16178508,Substantial,Incidental,Survivors of Rwanda carnage offer different way of healing
+war_focus,16282137,Incidental,Substantial,Hiroshi Kume’s ethics and acuity redefined TV news in Japan
+war_focus,16367181,Substantial,Incidental,NGO head defies injustice against Palestinian women
+war_focus,16419110,Secondary,Central,'Yudan!' relevant again as Japan loses footing in the Middle East
+war_focus,16437963,Secondary,Central,Is pity for Japan being felt during the Takaichi-Trump summit?
+war_focus,16445018,Incidental,Substantial,"100 years on, an anarchist’s unyielding words ring even louder"

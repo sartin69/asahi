@@ -37,7 +37,17 @@ flowchart TD
     I --> J["Calibration with researcher<br/>rulings logged as codebook changes"]
     J --> F
     I --> M1["Stage 1 baselines<br/>TF-IDF + LR / SVM<br/>article-grouped 5-fold CV"]
-    M1 --> M2["Next: contextual encoder, sequence model<br/>for narrative roles, relation ranking,<br/>evidence faithfulness"]
+    I --> M2["Stage 2: fine-tuned DeBERTa-v3<br/>roles + themes + features"]
+    I --> M3["Stage 3: BiGRU / CRF<br/>role sequence"]
+    I --> M4["Stage 4: paragraph-link<br/>ranking + relation type"]
+    M2 --> M5["Stage 5: article labels<br/>from paragraph predictions"]
+    M2 --> M6["Stage 6: evidence +<br/>faithfulness tests"]
+    M1 --> M7["Stage 7: error analysis"]
+    M3 --> M7
+    M4 --> M7
+    M5 --> M7
+    M6 --> M8["Stage 8: Streamlit explorer<br/>app/streamlit_app.py"]
+    M7 --> M8
     E --> DB1["Annotated-corpus dashboard<br/>index.html"]
 ```
 
@@ -52,7 +62,7 @@ The design is deliberately distinct from the author's earlier *Spatiotemporal Se
 
 Full details are in **[docs/ML_OVERVIEW.md](docs/ML_OVERVIEW.md)**: methods, results, limitations and roadmap.
 
-### Results so far
+### Results
 
 **Unsupervised, on all 970 articles:**
 - k-means chose k = 6 (silhouette 0.12).
@@ -60,17 +70,25 @@ Full details are in **[docs/ML_OVERVIEW.md](docs/ML_OVERVIEW.md)**: methods, res
 - LDA found 12 topics, including Russia–Ukraine and world conflicts, Gaza and Palestine, Japan's wartime history and Okinawa, and nuclear power and weapons.
 - Cluster and topic structure overlap only partly (NMI 0.22).
 
-**Supervised Stage 1 baselines, on 413 articles with 5-fold cross-validation grouped by article:**
+**Supervised models, Stages 1 to 7, on 413 articles with 5-fold cross-validation grouped by article (all out-of-fold):**
 
-| Task | Model | Macro-F1 | Reference |
+| Task | Best model | Score | Reference |
 |---|---|---|---|
-| Paragraph narrative role (6 classes), text + position | Logistic regression | **0.70** | Majority class: 0.09 |
-| Paragraph narrative role, text only | Logistic regression | 0.53 | |
-| Paragraph themes (8 labels) | Logistic regression | 0.51 | |
-| Rhetorical features (8 labels) | Logistic regression | 0.41 | |
-| Article war focus (4 levels) | Logistic regression | 0.49 | Accuracy 0.63; 0.90 within one level |
+| Paragraph narrative role (6 classes) | Fine-tuned DeBERTa-v3-xsmall with neighbour context (Stage 2) | macro-F1 **0.75** | TF-IDF + position 0.70; frozen MiniLM 0.71; majority 0.09 |
+| Role sequence (Stage 3) | BiGRU + CRF on frozen embeddings | macro-F1 0.69 | Independent classifier 0.71: the sequence layer adds nothing once position is known |
+| Paragraph themes (8 labels) | Frozen MiniLM + logistic regression (Stage 2b) | macro-F1 **0.53** | TF-IDF 0.51; fine-tuned 0.46 (context blurs themes) |
+| Rhetorical features (8 labels) | Fine-tuned DeBERTa (Stage 2) | macro-F1 0.46 | TF-IDF 0.41 |
+| Paragraph links (ranking, Stage 4) | Gradient boosting on pair features | R-precision **0.76**, MAP 0.80 | "Link neighbours" 0.67; random 0.11 |
+| Link relation type (7 classes) | Logistic regression on directional pair features | macro-F1 0.28 | 65% of links are one type |
+| Article war focus (Stage 5) | From paragraph predictions | macro-F1 0.46, 0.89 within one level | TF-IDF on full text 0.49 |
+| Article suffering relevance (Stage 5) | From paragraph predictions | macro-F1 **0.45** | TF-IDF 0.32 |
+| Evidence (Stage 6) | Top-3 war paragraphs vs annotated evidence | precision@3 **0.79** | Occlusion evidence is faithful: removing it hurts the prediction 10x more than random |
 
-> Annotation status: the labels are assistant-drafted under the project codebook, approved by the researcher after a skim and calibrated on specific rulings. They are **not** independently double-coded gold labels, so these scores measure how well a model reproduces the draft annotation.
+Details, design choices and caveats: [docs/ML_OVERVIEW.md](docs/ML_OVERVIEW.md) section 5. Error analysis: [modeling/results/stage7/ERROR_ANALYSIS.md](modeling/results/stage7/ERROR_ANALYSIS.md). Explore the predictions with `streamlit run app/streamlit_app.py`:
+
+![Streamlit explorer](docs/img/streamlit_explorer.png)
+
+> Annotation status: the labels are assistant-drafted under the project codebook, approved by the researcher after a skim and calibrated on specific rulings. They are **not** independently double-coded gold labels, so these scores measure **agreement with AI-drafted, researcher-approved labels**, not accuracy against independent human gold.
 
 ## Repository map
 
@@ -83,7 +101,8 @@ Full details are in **[docs/ML_OVERVIEW.md](docs/ML_OVERVIEW.md)**: methods, res
 | `dataset_reconciliation/build_war_focus_v03.py` | Article-level war-focus rating (codebook v0.3) |
 | `outputs/full_corpus_annotation/` | Batch JSONL, `draft_annotations_current.jsonl`, article/paragraph/edge CSVs, the reviewer workbook `WarNarrative_Annotated_Draft_413.xlsx`, the audit report, the calibration log and the handoff notes |
 | `analysis/` | spaCy, clustering and topic-modeling pipeline and its outputs; see `analysis/README.md` |
-| `modeling/` | Stage 1 supervised baselines, fixed article-level folds and metrics |
+| `modeling/` | Stages 1 to 7: baselines, fine-tuning, sequence models, link ranking, article labels, evidence, error analysis; fixed article-level folds; `results/` holds every metric file; `colab_stage2.ipynb` runs the larger model on a GPU |
+| `app/streamlit_app.py` | Stage 8 explorer: predictions next to the approved labels, evidence, links and all metrics |
 | `outputs/dashboard/index.html` | Dashboard for the 413 approved articles: search, filters, full text, provenance, CSV export |
 | `outputs/dashboard/archive_nlp.html` | Archive NLP dashboard for all 970 articles: embedding map, topics, topics over time, entities, explorer, provenance, CSV export |
 | `outputs/human_review/`, `outputs/annotation_pilot/` | Reviewer workbooks used for corpus approval and the pilot |
@@ -109,6 +128,14 @@ python dataset_reconciliation/audit_full_corpus_drafts.py
 
 # Stage 1 supervised baselines (needs scikit-learn)
 python modeling/stage1_baselines.py
+
+# Stages 2-8 (see docs/ML_OVERVIEW.md section 5 for details)
+pip install -r modeling/requirements.txt
+python modeling/embed_paragraphs.py
+python modeling/stage2_finetune.py --fold all && python modeling/stage2_finetune.py --summarize
+python modeling/stage3_sequence.py && python modeling/stage4_links.py
+python modeling/stage5_article.py && python modeling/stage6_evidence.py && python modeling/stage7_error_analysis.py
+streamlit run app/streamlit_app.py
 ```
 
 ## Data handling

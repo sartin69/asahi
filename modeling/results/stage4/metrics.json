@@ -1,0 +1,47 @@
+{
+  "logreg": {
+    "roc_auc": 0.9,
+    "r_precision": 0.55,
+    "map": 0.595
+  },
+  "gboost": {
+    "roc_auc": 0.952,
+    "r_precision": 0.755,
+    "map": 0.802
+  },
+  "baseline_adjacent_first": {
+    "roc_auc": 0.89,
+    "r_precision": 0.672,
+    "map": 0.648
+  },
+  "baseline_random": {
+    "r_precision": 0.107
+  },
+  "relation_type": {
+    "model": "balanced logistic regression on [source emb, target emb, product, positions]",
+    "macro_f1": 0.279,
+    "accuracy": 0.38,
+    "majority_share": 0.652,
+    "per_type_f1": {
+      "Thematic continuity": 0.502,
+      "Cause and consequence": 0.308,
+      "Contrast": 0.235,
+      "Past-to-present connection": 0.31,
+      "Ethical generalisation": 0.336,
+      "Historical analogy": 0.115,
+      "Personal-to-collective transition": 0.144
+    },
+    "support": {
+      "Thematic continuity": 3977,
+      "Cause and consequence": 667,
+      "Contrast": 514,
+      "Past-to-present connection": 403,
+      "Ethical generalisation": 310,
+      "Historical analogy": 153,
+      "Personal-to-collective transition": 72
+    }
+  },
+  "pairs": 59690,
+  "positive_pairs": 6089,
+  "label_status": "Positive-only AI-drafted, researcher-approved edges; unlinked pairs are unlabeled, not negatives"
+}

@@ -1,0 +1,40 @@
+{
+  "independent": {
+    "role_macro_f1": 0.708,
+    "role_accuracy": 0.715,
+    "per_class_f1": {
+      "Opening": 0.797,
+      "Development": 0.712,
+      "Lived reality": 0.489,
+      "Reflection": 0.601,
+      "Message": 0.661,
+      "Other": 0.989
+    }
+  },
+  "bigru": {
+    "role_macro_f1": 0.685,
+    "role_accuracy": 0.713,
+    "per_class_f1": {
+      "Opening": 0.788,
+      "Development": 0.73,
+      "Lived reality": 0.388,
+      "Reflection": 0.556,
+      "Message": 0.66,
+      "Other": 0.987
+    }
+  },
+  "bigru_crf": {
+    "role_macro_f1": 0.69,
+    "role_accuracy": 0.714,
+    "per_class_f1": {
+      "Opening": 0.805,
+      "Development": 0.729,
+      "Lived reality": 0.409,
+      "Reflection": 0.547,
+      "Message": 0.665,
+      "Other": 0.987
+    }
+  },
+  "embedding": "all-MiniLM-L12-v2",
+  "label_status": "Agreement with AI-drafted, researcher-approved labels (not independent human gold)"
+}
