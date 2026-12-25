@@ -5,3 +5,8 @@ outputs/human_review/*_preview.png
 outputs/annotation_pilot/*_preview.png
 ~$*.xlsx
 _sync_bundle.zip
+
+# Stage 2-8 artefacts that are rebuilt locally
+__pycache__/
+modeling/results/stage2/smoke/
+modeling/results/embeddings/

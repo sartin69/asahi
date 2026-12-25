@@ -1,0 +1,38 @@
+{
+  "model": "frozen all-MiniLM-L12-v2 + logistic regression",
+  "role_macro_f1": 0.709,
+  "role_accuracy": 0.715,
+  "role_macro_f1_excluding_Other": 0.653,
+  "role_f1_per_class": {
+    "Opening": 0.797,
+    "Development": 0.713,
+    "Lived reality": 0.49,
+    "Reflection": 0.602,
+    "Message": 0.661,
+    "Other": 0.989
+  },
+  "theme_macro_f1": 0.532,
+  "theme_micro_f1": 0.591,
+  "theme_f1_per_label": {
+    "theme_war_armed_conflict": 0.747,
+    "theme_civilian_suffering_casualties": 0.522,
+    "theme_humanitarian_displacement_hunger_aid": 0.444,
+    "theme_natural_disaster_public_health": 0.286,
+    "theme_historical_memory_atrocity_trauma": 0.604,
+    "theme_institutional_violence_responsibility": 0.624,
+    "theme_ethical_responsibility_justice": 0.629,
+    "theme_other_suffering": 0.398
+  },
+  "feature_macro_f1": 0.442,
+  "feature_f1_per_label": {
+    "feature_personal_anecdote": 0.51,
+    "feature_historical_allusion": 0.658,
+    "feature_metaphor": 0.405,
+    "feature_irony": 0.163,
+    "feature_quotation": 0.659,
+    "feature_moral_questioning": 0.389,
+    "feature_historical_analogy": 0.15,
+    "feature_emotional_appeal": 0.607
+  },
+  "label_status": "Agreement with AI-drafted, researcher-approved labels (not independent human gold)"
+}

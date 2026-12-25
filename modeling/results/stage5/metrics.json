@@ -1,0 +1,68 @@
+{
+  "main_source": "hybrid",
+  "sources": {
+    "fine-tuned": [
+      "deberta-v3-xsmall",
+      "deberta-v3-xsmall"
+    ],
+    "frozen": [
+      "minilm-frozen",
+      "minilm-frozen"
+    ],
+    "hybrid": [
+      "deberta-v3-xsmall",
+      "minilm-frozen"
+    ]
+  },
+  "war_focus": {
+    "macro_f1": 0.461,
+    "accuracy": 0.511,
+    "within_one_level": 0.889,
+    "stage1_tfidf_macro_f1": 0.488,
+    "distribution": {
+      "Central": 137,
+      "Substantial": 74,
+      "Secondary": 77,
+      "Incidental": 125
+    }
+  },
+  "thematic_relevance": {
+    "macro_f1": 0.447,
+    "accuracy": 0.528,
+    "within_one_level": 0.884,
+    "stage1_tfidf_macro_f1": 0.317,
+    "distribution": {
+      "Central": 222,
+      "Substantial": 78,
+      "Secondary": 47,
+      "Incidental": 66
+    }
+  },
+  "narrative_suitability": {
+    "macro_f1": 0.349,
+    "accuracy": 0.61,
+    "distribution": {
+      "Strong": 342,
+      "Partial": 66,
+      "Limited": 5
+    }
+  },
+  "comparison_macro_f1": {
+    "fine-tuned": {
+      "war_focus": 0.292,
+      "thematic_relevance": 0.397,
+      "narrative_suitability": 0.397
+    },
+    "frozen": {
+      "war_focus": 0.509,
+      "thematic_relevance": 0.439,
+      "narrative_suitability": 0.349
+    },
+    "hybrid": {
+      "war_focus": 0.461,
+      "thematic_relevance": 0.447,
+      "narrative_suitability": 0.349
+    }
+  },
+  "label_status": "Agreement with AI-drafted, researcher-approved labels (not independent human gold)"
+}

@@ -154,4 +154,14 @@ The user chose to keep the v0.2 suffering-relevance labels and add a separate ar
 | War focus | 0.49 | Accuracy 0.63; 0.90 within one level |
 | Suffering relevance | 0.32 | |
 
-The labels are assistant drafts, so these scores do not measure agreement with human gold. Stages 2–8 are pending the user.
+The labels are assistant drafts, so these scores do not measure agreement with human gold.
+
+## Stages 2–8 built (2026-12-25)
+
+The user asked to build the full system ("ok lets do it fully now") and declined a hand-coded gold sample ("i approved your labels and analysis, that should be enough"). Every score is therefore reported as **agreement with AI-drafted, researcher-approved labels**, never as human gold.
+
+- Code: `modeling/common.py`, `embed_paragraphs.py`, `stage2_finetune.py`, `stage2b_frozen_encoder.py`, `stage3_sequence.py`, `stage4_links.py`, `stage5_article.py`, `stage6_evidence.py`, `stage7_error_analysis.py`, `colab_stage2.ipynb`, `app/streamlit_app.py`. Results are in `modeling/results/stage2…stage7/`.
+- All stages use the fixed article-grouped folds in `modeling/splits/article_folds.csv`; all predictions are out-of-fold.
+- Headline results: roles 0.75 macro-F1 (fine-tuned DeBERTa-v3-xsmall, CPU, 2 epochs); themes 0.53 (frozen MiniLM, which beats fine-tuning on themes); BiGRU/CRF adds nothing over an independent classifier with position; link ranking R-precision 0.76 (vs 0.67 for adjacency); relation type 0.28; article relevance from paragraph predictions 0.45 (vs 0.32); evidence precision@3 0.79; occlusion evidence is faithful (ERASER comprehensiveness 0.079 vs 0.008 random).
+- Environment notes: transformers 5 loads checkpoints in their stored dtype (fp16 for deberta-v3), which caused NaN after the first AdamW step on CPU, so the encoder is loaded with `dtype=torch.float32`. DeBERTa tokenizers need `sentencepiece`, `tiktoken` and `protobuf`.
+- Next useful steps: run `colab_stage2.ipynb` (deberta-v3-base on GPU); a blind human-coded sample would separate label noise from model error; a cross-encoder for relation types.

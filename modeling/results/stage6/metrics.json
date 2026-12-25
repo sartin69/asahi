@@ -1,0 +1,35 @@
+{
+  "A_evidence_selection": {
+    "frozen_encoder": {
+      "precision_at_3": 0.787,
+      "articles_with_annotated_evidence": 335,
+      "selected_set_precision": 0.764,
+      "selected_set_recall": 0.73,
+      "selected_set_f1": 0.747
+    },
+    "fine_tuned": {
+      "precision_at_3": 0.685,
+      "articles_with_annotated_evidence": 335,
+      "selected_set_precision": 0.47,
+      "selected_set_recall": 0.842,
+      "selected_set_f1": 0.603
+    },
+    "note": "Model evidence = the 3 paragraphs with the highest war-theme probability (rows of article_evidence.csv use the frozen encoder, the better theme model). Annotated war-focus evidence = paragraphs labelled with the war theme, so this also measures war-paragraph detection."
+  },
+  "B_faithfulness_text_model": {
+    "k": 3,
+    "articles": 413,
+    "text_model_accuracy": 0.625,
+    "model_comp": 0.079,
+    "model_suff": -0.081,
+    "annotated_comp": 0.013,
+    "annotated_suff": 0.053,
+    "random_comp": 0.008,
+    "random_suff": 0.063,
+    "occlusion_top3_precision_vs_annotated": 0.603,
+    "reading": "comp = comprehensiveness (higher = removing the set hurts the prediction), suff = sufficiency (lower = the set alone keeps the prediction). Faithful evidence beats random on both.",
+    "model": "Stage 1 TF-IDF + logistic regression war-focus model, trained out-of-fold"
+  },
+  "label_status": "Agreement with AI-drafted, researcher-approved labels (not independent human gold)",
+  "granularity": "Annotated evidence is paragraph-level; sentence spans were not narrowed, so evidence is evaluated per paragraph."
+}
