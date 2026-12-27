@@ -33,3 +33,12 @@ python analysis/build_nlp_dashboard.py   # standard library only; rebuilds the H
 - **Embeddings:** these are averaged word vectors, not a sentence-transformer. Sentence-transformer models could not be downloaded in this environment, so a transformer encoder would be the natural upgrade.
 - **Cluster separation is weak:** a silhouette of about 0.12 is typical for opinion columns, which mix subjects, so the clusters are broad themes rather than crisp categories.
 - **Dates:** the archive covers 2020 to March 2026 (41 articles are from 2026).
+
+## Interactive cluster explorer (`outputs/dashboard/explorer.html`)
+
+A zoomable, offline view of the archive in three levels:
+1. **Clusters:** the 6 k-means clusters above, drawn as circles sized by article count. Hover for a preview card (top named entities, articles per year, the four most central headlines).
+2. **Sub-topics:** inside each cluster, k-means on sentence embeddings (all-MiniLM-L12-v2, mean of ~200-word chunks) with k from 3 to 7 chosen by silhouette. Each sub-topic is named by its most distinctive named entities (count × log inverse document frequency), so the names come from the articles: the war cluster splits into *World War II · Imperial Japanese Army · Okinawa*, *Russia · Ukraine · Putin* and *Israel · Gaza · Hamas*.
+3. **Article map:** clicking a sub-topic opens a UMAP map of its articles (similar articles sit together), coloured light to dark by year. Entity chips highlight the articles that mention a name (e.g. Hiroshima). Clicking an article opens its full text with a link to asahi.com.
+
+The archive has no photographs, so tiles use simple topic icons (war, nuclear, disaster, politics and so on) assigned by keyword rules. Rebuild with `python analysis/build_explorer_data.py && python analysis/build_explorer.py`. D3 v7 (ISC licence) is vendored in `analysis/vendor/` and inlined.

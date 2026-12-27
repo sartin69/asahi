@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vox Populi archive explorer</title>
+<style>
+.viz-root{color-scheme:light;--surface-0:#f6f5f2;--surface-1:#ffffff;--line:#e2e0da;--text-primary:#191919;--text-secondary:#666666;
+--s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#f2a600;--s4:#ee7fac;--s5:#008a17;--hl:#191919}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-0:#121212;--surface-1:#1d1d1d;--line:#333;--text-primary:#efefef;--text-secondary:#9c9c9c;
+--s0:#338ced;--s1:#e76624;--s2:#00a888;--s3:#d28e05;--s4:#e24d8b;--s5:#0aac23;--hl:#efefef}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.viz-root{background:var(--surface-0);color:var(--text-primary);height:100vh;display:flex;flex-direction:column}
+header{display:flex;gap:16px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface-1);flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:650}
+#crumbs{font-size:14px;color:var(--text-secondary);flex:1;min-width:200px}
+#crumbs a{color:var(--text-primary);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#search{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-0);color:var(--text-primary);width:260px}
+main{flex:1;display:flex;min-height:0;position:relative}
+#stage{flex:1;position:relative;min-width:0}
+#stage svg{width:100%;height:100%;display:block}
+#chips{position:absolute;top:10px;left:14px;right:14px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.chip{pointer-events:auto;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.chip b{font-weight:600;color:var(--text-secondary);margin-left:4px}
+.chip.on{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+.chip.on b{color:var(--surface-1)}
+#hint{position:absolute;bottom:10px;left:14px;right:260px;font-size:12px;color:var(--text-secondary)}
+#card{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px;width:340px;display:none;z-index:10}
+#card h3{margin:0 0 2px;font-size:15px}
+#card .sub{color:var(--text-secondary);font-size:12px;margin-bottom:8px}
+#card .ents{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+#card .ents span{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tile{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;line-height:1.3;border-radius:8px;background:var(--surface-0);padding:6px}
+.tile svg{flex:none}
+.spark{margin:2px 0 8px}
+#panel{width:420px;max-width:45vw;border-left:1px solid var(--line);background:var(--surface-1);overflow:auto;padding:18px 20px;display:none}
+#panel h2{font-size:19px;margin:6px 0 4px;line-height:1.3}
+#panel .meta{color:var(--text-secondary);font-size:13px;margin-bottom:10px}
+#panel p{margin:0 0 10px}
+#panel .close{float:right;cursor:pointer;border:1px solid var(--line);background:none;color:var(--text-primary);border-radius:6px;padding:2px 8px}
+#panel a.out{display:inline-block;margin:4px 0 12px;font-weight:600;color:var(--s0)}
+.badge{display:inline-block;font-size:11.5px;border-radius:6px;padding:1px 7px;margin-right:4px;background:var(--surface-0);border:1px solid var(--line)}
+.lbl{font-size:12px;fill:var(--text-primary);pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:var(--surface-0);stroke-width:3px;stroke-linejoin:round}
+.lbl.big{font-size:15px;font-weight:650}
+#results{position:absolute;top:52px;right:18px;width:360px;max-height:60vh;overflow:auto;background:var(--surface-1);border:1px solid var(--line);border-radius:10px;display:none;z-index:5;box-shadow:0 8px 28px rgba(0,0,0,.15)}
+#results div{padding:7px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+#results div:hover{background:var(--surface-0)}
+#results small{color:var(--text-secondary)}
+#legend{position:absolute;bottom:8px;right:14px;background:var(--surface-0);padding:2px 4px;font-size:12px;color:var(--text-secondary);display:flex;gap:6px;align-items:center}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <h1>Vox Populi archive explorer</h1>
+  <div id="crumbs"></div>
+  <input id="search" type="search" placeholder="Search 970 headlines…" aria-label="Search headlines">
+</header>
+<div id="results"></div>
+<main>
+  <div id="stage"><svg id="svg" role="img" aria-label="Clusters of articles"></svg><div id="chips"></div><div id="hint"></div><div id="legend"></div></div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<div id="card"></div>
+</div>
+<script>/*D3*/</script>
+<script>
+const DATA = /*DATA*/;
+const A = DATA.articles, YEARS = DATA.years;
+const COLORS = i => `var(--s${i % 6})`;
+const ICONS = {
+ war:'M4 4 L15 15 M20 4 L9 15 M13 17 L17 13 M7 13 L11 17 M16 16 L20 20 M8 16 L4 20',
+ nuclear:'M12 12 m-2 0 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 M12 4 L9 10 M12 4 L15 10 M4 17 L10 14 M20 17 L14 14 M12 4 V2',
+ disaster:'M2 15 Q6 9 10 15 T18 15 T22 13 M2 19 Q6 13 10 19 T18 19 T22 17',
+ politics:'M3 20 H21 M5 20 V10 M9 20 V10 M15 20 V10 M19 20 V10 M2 10 L12 4 L22 10 Z',
+ economy:'M7 4 L12 11 L17 4 M12 11 V20 M8 13 H16 M8 16 H16',
+ crime:'M12 3 L19 6 V12 C19 16 16 19 12 21 C8 19 5 16 5 12 V6 Z',
+ school:'M2 9 L12 4 L22 9 L12 14 Z M6 11 V16 C9 19 15 19 18 16 V11',
+ nature:'M12 21 V11 M12 11 C6 11 5 6 5 4 C10 4 12 7 12 11 M12 14 C18 14 19 9 19 7 C14 7 12 10 12 14',
+ culture:'M4 5 H11 C12 5 12 6 12 7 V20 C12 19 11 18 10 18 H4 Z M20 5 H13 C12 5 12 6 12 7 V20 C12 19 13 18 14 18 H20 Z',
+ health:'M10 4 H14 V10 H20 V14 H14 V20 H10 V14 H4 V10 H10 Z'
+};
+const icon = (name, size, color) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[name]||ICONS.culture}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const svg = d3.select('#svg'), card = d3.select('#card'), panel = d3.select('#panel');
+let state = {view:'overview', cluster:null, sub:null, entity:null};
+
+function size(){ const r = document.getElementById('stage').getBoundingClientRect(); return [r.width, r.height]; }
+
+function spark(years, color){
+  const w=300,h=34, m=Math.max(1,...Object.values(years)), bw=w/YEARS.length;
+  return `<svg class="spark" width="${w}" height="${h+14}" aria-hidden="true">`+YEARS.map((y,i)=>{const v=years[y]||0, bh=v/m*h;
+   return `<rect x="${i*bw+2}" y="${h-bh}" width="${bw-4}" height="${Math.max(bh,0.5)}" rx="2" fill="${color}"><title>${y}: ${v}</title></rect><text x="${i*bw+bw/2}" y="${h+12}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".6">${y}</text>`}).join('')+'</svg>';
+}
+function tiles(ids, color){
+  return '<div class="tiles">'+ids.slice(0,4).map(id=>{const a=A[id];return `<div class="tile">${icon(a.i,22,color)}<div>${esc(a.t)}<br><span style="opacity:.6">${a.d.slice(0,7)}</span></div></div>`}).join('')+'</div>';
+}
+function showCard(html, ev){
+  card.html(html).style('display','block');
+  const W=innerWidth,H=innerHeight, cw=350, ch=card.node().offsetHeight;
+  let x=ev.clientX+16, y=ev.clientY+16; if(x+cw>W) x=ev.clientX-cw-16; if(y+ch>H) y=Math.max(8,H-ch-8);
+  card.style('left',x+'px').style('top',y+'px');
+}
+const hideCard = () => card.style('display','none');
+
+function groupCard(g, color, kind){
+  return `<h3>${esc(g.name)}</h3><div class="sub">${kind} · ${g.size} articles${g.subtopics?` · ${g.subtopics.length} sub-topics`:''}</div>
+  <div class="ents">${g.entities.slice(0,7).map(e=>`<span>${esc(e.name)} · ${e.articles}</span>`).join('')}</div>
+  ${spark(g.years,color)}${tiles(g.representative,color)}
+  <div class="sub" style="margin:8px 0 0">Click to ${kind==='Cluster'?'zoom in':'open the article map'}</div>`;
+}
+
+function crumbs(){
+  const c = d3.select('#crumbs'); const parts = [`<a data-go="overview">All clusters</a>`];
+  if(state.cluster) parts.push(state.view==='overview'||state.view==='cluster'?`<span>${esc(state.cluster.name)}</span>`:`<a data-go="cluster">${esc(state.cluster.name)}</a>`);
+  if(state.sub && state.view==='map') parts.push(`<span>${esc(state.sub.name)}</span>`);
+  c.html(parts.join(' › '));
+  c.selectAll('a').on('click', function(){ const g=this.dataset.go; if(g==='overview') overview(); else zoomCluster(state.cluster); });
+}
+
+// ---------- Level 1 + 2: zoomable circle packing ----------
+let pack, root, focus, nodeSel, labelSel, view;
+function buildPack(){
+  const [W,H]=size();
+  const data = {name:'root', children: DATA.clusters.map((c,ci)=>({...c, ci, children: c.subtopics.map(s=>({...s, ci, value:s.size}))}))};
+  root = d3.hierarchy(data).sum(d=>d.value||0).sort((a,b)=>b.value-a.value);
+  d3.pack().size([W,H]).padding(d=>d.depth===0?14:5)(root);
+}
+function overview(){
+  state = {view:'overview', cluster:null, sub:null, entity:null};
+  panel.style('display','none'); d3.select('#chips').html(''); d3.select('#legend').html('');
+  d3.select('#hint').text('Hover a cluster or sub-topic for a preview. Click a cluster to zoom in, click a sub-topic to open its article map.');
+  svg.selectAll('*').remove(); buildPack();
+  const [W,H]=size(); svg.attr('viewBox',`0 0 ${W} ${H}`);
+  const g = svg.append('g');
+  nodeSel = g.selectAll('circle').data(root.descendants().slice(1)).join('circle')
+    .attr('fill', d=> d.depth===1 ? COLORS(d.data.ci) : 'var(--surface-1)')
+    .attr('fill-opacity', d=> d.depth===1 ? 0.16 : 1)
+    .attr('stroke', d=> COLORS(d.data.ci)).attr('stroke-width', d=>d.depth===1?1.5:1.2)
+    .style('cursor','pointer')
+    .on('mousemove', (ev,d)=>{ showCard(groupCard(d.data, COLORS(d.data.ci), d.depth===1?'Cluster':'Sub-topic of '+d.parent.data.name), ev);
+        d3.select(ev.currentTarget).attr('stroke-width',3); })
+    .on('mouseleave', (ev,d)=>{ hideCard(); d3.select(ev.currentTarget).attr('stroke-width', d.depth===1?1.5:1.2); })
+    .on('click', (ev,d)=>{ ev.stopPropagation(); hideCard(); if(d.depth===1) zoomCluster(d.data, d); else if(focus===d.parent) openMap(d.parent.data, d.data); else zoomCluster(d.parent.data, d.parent); });
+  const icons = g.selectAll('g.ic').data(root.descendants().filter(d=>d.depth===2)).join('g').attr('class','ic').style('pointer-events','none')
+    .html(d=>`<path d="${ICONS[d.data.icon]||ICONS.culture}" fill="none" stroke="${COLORS(d.data.ci)}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`);
+  labelSel = g.selectAll('text').data(root.descendants().slice(1)).join('text')
+    .attr('class', d=>'lbl'+(d.depth===1?' big':''));
+  labelSel.selectAll('tspan').data(d=> d.depth===1 ? [d.data.name+' · '+d.data.size] : wrap(d.data.name)).join('tspan')
+    .attr('x',0).attr('dy',(t,i)=> i===0?0:'1.2em').attr('font-weight',(t,i,n)=>null).text(t=>t);
+  svg.on('click', ()=>{ if(state.view==='cluster') overview(); });
+  focus = root; zoomTo([root.x, root.y, root.r*2], icons); crumbs();
+  view = icons;
+}
+function wrap(s){ const parts=s.split(' · '); return parts.length>1?parts.slice(0,3):[s]; }
+function zoomTo(v, icons){
+  const [W,H]=size(), k=Math.min(W,H)/v[2];
+  nodeSel.attr('transform', d=>`translate(${(d.x-v[0])*k+W/2},${(d.y-v[1])*k+H/2})`).attr('r', d=>d.r*k);
+  icons.attr('transform', d=>{const r=d.r*k, s=Math.min(r*0.5,30)/24; return `translate(${(d.x-v[0])*k+W/2-12*s},${(d.y-v[1])*k+H/2-r*0.62-0*s}) scale(${s})`;})
+       .style('display', d=> d.r*k>34?null:'none');
+  labelSel.attr('transform', d=>{const x=(d.x-v[0])*k+W/2, y=(d.y-v[1])*k+H/2; return d.depth===1&&focus===root? `translate(${x},${y-d.r*k+20})` : `translate(${x},${y+ (d.depth===2? d.r*k*0.05:0)})`;})
+    .style('display', d=>{ if(focus===root) return d.depth===1 || d.r*k>46 ? null : 'none'; return d.depth===2 && d.parent===focus && d.r*k>28 ? null : 'none'; })
+    .style('font-size', d=> d.depth===2 ? Math.max(10.5, Math.min(15, d.r*k/7))+'px' : null);
+  labelSel.selectAll('tspan').text((t,i,n)=>{ const d=d3.select(n[i].parentNode).datum(); return (focus===root && d.depth===2 && i>1) ? '' : t; });
+}
+function zoomCluster(c, node){
+  if(state.view==='map'){ overview(); node = root.children.find(n=>n.data.id===c.id); }
+  node = node || root.children.find(n=>n.data.id===c.id);
+  state = {view:'cluster', cluster:c, sub:null, entity:null}; crumbs();
+  d3.select('#hint').text('Hover a sub-topic for a preview; click it to open its article map. Click the background to zoom out.');
+  const target=[node.x,node.y,node.r*2.1]; const from=focus===root?[root.x,root.y,root.r*2]:[focus.x,focus.y,focus.r*2.1];
+  focus = node;
+  const i = d3.interpolateZoom(from, target);
+  svg.transition().duration(750).tween('zoom', ()=>t=>zoomTo(i(t), view));
+}
+
+// ---------- Level 3: article map ----------
+function openMap(c, s){
+  state = {view:'map', cluster:c, sub:s, entity:null}; crumbs(); hideCard();
+  svg.on('click', null); svg.selectAll('*').remove();
+  const [W,H]=size(); svg.attr('viewBox',`0 0 ${W} ${H}`);
+  const color = COLORS(c.subtopics ? DATA.clusters.indexOf(c) : 0);
+  const ys = d3.scaleSequential([+YEARS[0], +YEARS[YEARS.length-1]], t=>d3.interpolateRgb('#9cc3ef','#0b3f80')(t));
+  d3.select('#legend').html('Earlier '+YEARS.map(y=>`<span style="display:inline-block;width:16px;height:10px;border-radius:2px;background:${ys(+y)}" title="${y}"></span>`).join('')+' Later');
+  d3.select('#hint').text('Each tile is an article, placed so similar articles sit close together. Hover for a preview, click to read. Scroll to zoom, drag to pan. Click a name above to highlight its articles.');
+  const chips = d3.select('#chips').html(s.entities.map(e=>`<button class="chip" data-e="${esc(e.name)}">${esc(e.name)}<b>${e.articles}</b></button>`).join(''));
+  chips.selectAll('.chip').on('click', function(){ state.entity = state.entity===this.dataset.e?null:this.dataset.e;
+     chips.selectAll('.chip').classed('on', function(){return this.dataset.e===state.entity}); highlight(); });
+  const pad=90, x=d3.scaleLinear([-1,1],[pad,W-pad]), y=d3.scaleLinear([-1,1],[pad+20,H-pad]);
+  const g = svg.append('g');
+  svg.call(d3.zoom().scaleExtent([0.6,8]).on('zoom', ev=>{ g.attr('transform', ev.transform); g.selectAll('.al').style('font-size', 11.5/ev.transform.k+'px'); }));
+  const pts = s.points.map(p=>({...p, a:A[p.id]}));
+  const rep = new Set(s.representative);
+  const node = g.selectAll('g.pt').data(pts).join('g').attr('class','pt').attr('transform',p=>`translate(${x(p.x)},${y(p.y)})`).style('cursor','pointer')
+    .on('mousemove',(ev,p)=>{ const a=p.a; showCard(`<div style="display:flex;gap:10px">${icon(a.i,34,ys(+a.d.slice(0,4)))}<div><h3>${esc(a.t)}</h3><div class="sub">${a.d} · ${a.w} words${a.ann?' · in annotated corpus':''}</div></div></div>
+        <div class="ents">${a.e.slice(0,6).map(e=>`<span>${esc(e)}</span>`).join('')}</div><div style="font-size:12.5px">${esc(a.b.split(/\s+/).slice(0,48).join(' '))}…</div><div class="sub" style="margin:8px 0 0">Click to read</div>`, ev);
+        d3.select(ev.currentTarget).select('rect').attr('stroke-width',3); })
+    .on('mouseleave',(ev)=>{ hideCard(); d3.select(ev.currentTarget).select('rect').attr('stroke-width',1.5); })
+    .on('click',(ev,p)=>{ ev.stopPropagation(); openArticle(p.id); });
+  node.append('rect').attr('x',-15).attr('y',-15).attr('width',30).attr('height',30).attr('rx',8).attr('fill','var(--surface-1)').attr('stroke',p=>ys(+p.a.d.slice(0,4))).attr('stroke-width',1.5);
+  node.append('g').attr('transform','translate(-10,-10) scale(0.833)').html(p=>`<path d="${ICONS[p.a.i]||ICONS.culture}" fill="none" stroke="${ys(+p.a.d.slice(0,4))}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`);
+  // headline labels for representative articles (selective direct labels)
+  g.selectAll('text.al').data(pts.filter(p=>rep.has(p.id))).join('text').attr('class','lbl al').attr('x',p=>x(p.x)).attr('y',p=>y(p.y)+28)
+    .text(p=>p.a.t.length>48?p.a.t.slice(0,46)+'…':p.a.t);
+  window._mapNodes = node;
+}
+function highlight(){
+  const e = state.entity; if(!window._mapNodes) return;
+  window._mapNodes.transition().duration(200).style('opacity', p=> !e || p.a.e.includes(e) ? 1 : 0.15);
+}
+
+function openArticle(id){
+  const a = A[id]; hideCard();
+  const paras = a.b.split(/\n+/).filter(Boolean);
+  panel.style('display','block').html(`<button class="close" aria-label="Close">Close</button>
+   <div class="meta">${a.d} · ${a.w} words</div><h2>${esc(a.t)}</h2>
+   <div>${a.ann?'<span class="badge">Annotated corpus</span>':''}${a.wf?`<span class="badge">War focus: ${esc(a.wf)}</span>`:''}${a.rel?`<span class="badge">Suffering relevance: ${esc(a.rel)}</span>`:''}</div>
+   <a class="out" href="${esc(a.u)}" target="_blank" rel="noopener">Open on asahi.com ↗</a>
+   ${paras.map(p=>`<p>${esc(p)}</p>`).join('')}`);
+  panel.select('.close').on('click', ()=>panel.style('display','none'));
+  panel.node().scrollTop = 0;
+}
+
+// ---------- search ----------
+const res = d3.select('#results');
+d3.select('#search').on('input', function(){
+  const q=this.value.trim().toLowerCase(); if(q.length<2){res.style('display','none');return;}
+  const hits=[]; for(const c of DATA.clusters) for(const s of c.subtopics) for(const p of s.points){ const a=A[p.id]; if(a.t.toLowerCase().includes(q)||a.e.some(e=>e.toLowerCase().includes(q))) hits.push([p.id,c,s]); }
+  res.style('display','block').html(hits.length? hits.slice(0,40).map(([id,c,s],i)=>`<div data-i="${i}">${esc(A[id].t)}<br><small>${A[id].d} · ${esc(c.name)} › ${esc(s.name)}</small></div>`).join('') : '<div><small>No match</small></div>');
+  res.selectAll('div[data-i]').on('click', function(){ const [id,c,s]=hits[+this.dataset.i]; res.style('display','none'); openMap(c,s); openArticle(id);
+     state.entity=null; window._mapNodes.select('rect').attr('stroke-width',p=>p.id===id?4:1.5); });
+});
+addEventListener('resize', ()=>{ if(state.view==='map') openMap(state.cluster,state.sub); else overview(); });
+overview();
+</script>
+</body>
+</html>

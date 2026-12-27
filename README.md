@@ -104,13 +104,16 @@ Details, design choices and caveats: [docs/ML_OVERVIEW.md](docs/ML_OVERVIEW.md) 
 | `modeling/` | Stages 1 to 7: baselines, fine-tuning, sequence models, link ranking, article labels, evidence, error analysis; fixed article-level folds; `results/` holds every metric file; `colab_stage2.ipynb` runs the larger model on a GPU |
 | `app/streamlit_app.py` | Stage 8 explorer: predictions next to the approved labels, evidence, links and all metrics |
 | `outputs/dashboard/index.html` | Dashboard for the 413 approved articles: search, filters, full text, provenance, CSV export |
+| `outputs/dashboard/explorer.html` | Interactive cluster explorer for all 970 articles: hover clusters for previews, zoom into sub-topics (e.g. WWII/Okinawa, Russia–Ukraine, Israel–Gaza), open an article map, click to read. Built by `analysis/build_explorer_data.py` + `analysis/build_explorer.py` |
 | `outputs/dashboard/archive_nlp.html` | Archive NLP dashboard for all 970 articles: embedding map, topics, topics over time, entities, explorer, provenance, CSV export |
 | `outputs/human_review/`, `outputs/annotation_pilot/` | Reviewer workbooks used for corpus approval and the pilot |
 | `docs/` | ML overview and workflow documentation |
 
 ## Running it
 
-Both dashboards are single HTML files: open them in a browser. They need no server or internet.
+The dashboards are single HTML files: open them in a browser. They need no server or internet.
+
+![Cluster explorer](docs/img/explorer_hover.png)
 
 ```bash
 # NLP analysis of the archive (about 1 minute)
@@ -118,6 +121,8 @@ pip install -r analysis/requirements.txt
 python -m spacy download en_core_web_md
 python analysis/nlp_pipeline.py
 python analysis/build_nlp_dashboard.py
+python analysis/build_explorer_data.py   # sub-topics + article maps (needs sentence-transformers, umap-learn)
+python analysis/build_explorer.py
 
 # Rebuild the annotation dataset, run the war-focus rating, rebuild the workbook, and audit
 python dataset_reconciliation/consolidate_annotation_drafts.py
